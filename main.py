@@ -19,6 +19,7 @@ def create_student(name, age, major):
 
         cursor.execute(query, (name, age, major))
         conn.commit()
+        print(f"Студент {name} - успішно доданий")
     except sqlite3.Error as Error:
         print(f"Помилка при додаванні студента {Error}")
 
