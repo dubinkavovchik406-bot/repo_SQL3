@@ -21,3 +21,13 @@ def create_student(name, age, major):
         conn.commit()
     except sqlite3.Error as Error:
         print(f"Помилка при додаванні студента {Error}")
+
+def create_course(course_name, instructor):
+    try:
+        query = "INSERT INTO courses (course_name, instructor) VALUES (?, ?)"
+
+        cursor.execute(query, (course_name, instructor))
+        conn.commit()
+        print(f"Курс {course_name} - успішно доданий")
+    except sqlite3.Error as Error:
+        print(f"Помилка при додаванні курса {course_name}, {Error}")
