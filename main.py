@@ -12,3 +12,12 @@ cursor.execute("""CREATE TABLE IF NOT EXISTS curses_student (
     FOREIGN KEY(course_id) REFERENCES courses(id) 
     )""")
 conn.commit()
+
+def create_student(name, age, major):
+    try:
+        query = "INSERT INTO students (name, age, major) VALUES (?, ?, ?)"
+
+        cursor.execute(query, (name, age, major))
+        conn.commit()
+    except sqlite3.Error as Error:
+        print(f"Помилка при додаванні студента {Error}")
