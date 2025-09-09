@@ -3,10 +3,10 @@ import sqlite3
 conn = sqlite3.connect("mydb.db")
 cursor = conn.cursor()
 
-cursor.execute("CREATE TABLE IF NOT EXISTS students (id INT PRIMARY KEY AUTOINCREMENT, name VARCHAR, age INT, major VARCHAR)")
-cursor.execute("CREATE TABLE IF NOT EXISTS courses (id INT PRIMARY KEY AUTOINCREMENT, course_name VARCHAR, instructor VARCHAR)")
+cursor.execute("CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY AUTOINCREMENT, name VARCHAR, age INTEGER, major VARCHAR)")
+cursor.execute("CREATE TABLE IF NOT EXISTS courses (id INTEGER PRIMARY KEY AUTOINCREMENT, course_name VARCHAR, instructor VARCHAR)")
 cursor.execute("""CREATE TABLE IF NOT EXISTS curses_student (
-    course_id INT, student_id INT,
+    course_id INTEGER, student_id INTEGER,
     PRIMARY KEY (course_id, student_id),
     FOREIGN KEY(student_id) REFERENCES students(id)
     FOREIGN KEY(course_id) REFERENCES courses(id) 
@@ -32,3 +32,28 @@ def create_course(course_name, instructor):
         print(f"Курс {course_name} - успішно доданий")
     except sqlite3.Error as Error:
         print(f"Помилка при додаванні курса {course_name}, {Error}")
+
+
+is_work = True
+while is_work == True:
+    print("Write 1 if you want to exit exit")
+    print("Write 2 if you want to add new student")
+    print("Write 3 if you want to add new course")
+
+    choise = int(input("Choose your option"))
+
+    if choise == 1:
+        is_work = False
+
+    elif choise == 2:
+        stud_name = input("Write the student name")
+        stud_age = input("Write the student age")
+        stud_major = input("Write the student major")
+        create_student(stud_name, stud_age, stud_major)
+
+    elif choise == 3:
+        cour_name = input("Write the course name")
+        instruct = input("Write the instructor")
+        create_course(cour_name, instruct)
+
+conn.close()
