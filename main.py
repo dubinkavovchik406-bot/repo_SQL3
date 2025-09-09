@@ -40,7 +40,19 @@ def enroll_student_in_course(student_id, course_id):
         conn.commit()
         print(f"Студент {student_id} - успішно доданий на курс {course_id}")
     except sqlite3.Error as Error:
-        print("Помилка при додаванні студента {student_id} на курс {course_id}")
+        print(f"Помилка при додаванні студента {student_id} на курс {course_id}, {Error}")
+
+def read_students():
+    try:
+        query = "SELECT * FROM students"
+        cursor.execute(query)
+        students = cursor.fetchall()
+        print("\nСписок студентів:")
+        for student in students:
+            print(f"ID: {student[0]}, Ім'я: {student[1]}, Вік: {student[2]}, Спеціальність: {student[3]}")
+    except sqlite3.Error as Error:
+        print(f"Не вдалося вивести студентів, {Error}")
+
 
 is_work = True
 while is_work == True:
@@ -48,6 +60,7 @@ while is_work == True:
     print("Write 2 if you want to add new student")
     print("Write 3 if you want to add new course")
     print("Write 4 if you want to enroll student to course")
+    print("Write 5 if you want to read students")
 
     choise = int(input("Choose your option"))
 
@@ -69,5 +82,8 @@ while is_work == True:
         stud_id = input("Write the student id")
         cour_id = input("Write the course id")
         enroll_student_in_course(stud_id, cour_id)
+
+    elif choise == 5:
+        print(read_students())
 
 conn.close()
