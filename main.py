@@ -49,9 +49,18 @@ def read_students():
         students = cursor.fetchall()
         print("\nСписок студентів:")
         for student in students:
-            print(f"ID: {student[0]}, Ім'я: {student[1]}, Вік: {student[2]}, Спеціальність: {student[3]}")
+            print(f"id: {student[0]}, Ім'я: {student[1]}, Вік: {student[2]}, Спеціальність: {student[3]}")
     except sqlite3.Error as Error:
         print(f"Не вдалося вивести студентів, {Error}")
+
+def update_student(student_id, new_name, new_age, new_major):
+    try:
+        query = "UPDATE students SET name = ?, age = ?, major = ? WHERE id = ?"
+        cursor.execute(query, (new_name, new_age, new_major, student_id))
+        conn.commit()
+        print(f"Студент з id, {student_id}, оновлений")
+    except sqlite3.Error as Error:
+        print(f"Ошибка, {Error}")
 
 
 is_work = True
@@ -61,6 +70,7 @@ while is_work == True:
     print("Write 3 if you want to add new course")
     print("Write 4 if you want to enroll student to course")
     print("Write 5 if you want to read students")
+    print("Write 6 if you want to update student")
 
     choise = int(input("Choose your option"))
 
@@ -85,5 +95,12 @@ while is_work == True:
 
     elif choise == 5:
         print(read_students())
+
+    elif choise == 6:
+        stud_id = input("Write the student id")
+        stud_name = input("Write the student name")
+        stud_age = input("Write the student age")
+        stud_major = input("Write the student major")
+        update_student(stud_id, stud_name, stud_age, stud_major)
 
 conn.close()
