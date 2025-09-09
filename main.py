@@ -33,12 +33,21 @@ def create_course(course_name, instructor):
     except sqlite3.Error as Error:
         print(f"Помилка при додаванні курса {course_name}, {Error}")
 
+def enroll_student_in_course(student_id, course_id):
+    try:
+        query = "INSERT INTO curses_student (course_id, student_id) VALUES (?, ?)"
+        cursor.execute(query, (course_id, student_id))
+        conn.commit()
+        print(f"Студент {student_id} - успішно доданий на курс {course_id}")
+    except sqlite3.Error as Error:
+        print("Помилка при додаванні студента {student_id} на курс {course_id}")
 
 is_work = True
 while is_work == True:
     print("Write 1 if you want to exit exit")
     print("Write 2 if you want to add new student")
     print("Write 3 if you want to add new course")
+    print("Write 4 if you want to enroll student to course")
 
     choise = int(input("Choose your option"))
 
@@ -55,5 +64,10 @@ while is_work == True:
         cour_name = input("Write the course name")
         instruct = input("Write the instructor")
         create_course(cour_name, instruct)
+
+    elif choise == 4:
+        stud_id = input("Write the student id")
+        cour_id = input("Write the course id")
+        enroll_student_in_course(stud_id, cour_id)
 
 conn.close()
